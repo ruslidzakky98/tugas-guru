@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1A237E">
+<meta name="description" content="Portal Guru Digital SMP Khairunnas Tuban">
+<title>Portal Guru Digital – SMP Khairunnas Tuban</title>
+<link rel="manifest" href="#" id="manifest-link">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --primary: #1A237E;
+  --primary-light: #3949AB;
+  --primary-lighter: #5C6BC0;
+  --accent: #00BCD4;
+  --accent-light: #4DD0E1;
+  --gold: #FFC107;
+  --success: #4CAF50;
+  --warning: #FF9800;
+  --danger: #F44336;
+  --info: #2196F3;
+
+  --bg: #F0F4FF;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #1A237E;
+  --bg-input: #F8F9FF;
+  --text-primary: #1A1A2E;
+  --text-secondary: #4A5568;
+  --text-muted: #9AA5B4;
+  --text-white: #FFFFFF;
+  --border: #E2E8F0;
+
+  --shadow-sm: 0 2px 8px rgba(26,35,126,0.08);
+  --shadow-md: 0 4px 20px rgba(26,35,126,0.12);
+  --shadow-lg: 0 8px 40px rgba(26,35,126,0.18);
+  --shadow-xl: 0 16px 60px rgba(26,35,126,0.24);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #0D0F1A;
+  --bg-card: #1A1D2E;
+  --bg-sidebar: #0D0F1A;
+  --bg-input: #1E2235;
+  --text-primary: #E8EAFF;
+  --text-secondary: #A0AEC0;
+  --text-muted: #718096;
+  --border: #2D3748;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary-lighter); border-radius: 3px; }
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loading-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, #1A237E 0%, #3949AB 50%, #00BCD4 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 20px;
+}
+#loading-screen .load-logo {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  animation: pulse-load 1.5s ease-in-out infinite;
+}
+#loading-screen h2 {
+  color: #fff; font-family: var(--font-display); font-size: 1.2rem; text-align: center;
+}
+#loading-screen .load-bar {
+  width: 200px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px; overflow: hidden;
+}
+#loading-screen .load-bar::after {
+  content: ''; display: block; height: 100%; width: 40%;
+  background: #fff; border-radius: 2px;
+  animation: loading-bar 1.5s ease-in-out infinite;
+}
+@keyframes loading-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
+@keyframes pulse-load { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+/* ============================================================
+   HEADER / NAVBAR
+   ============================================================ */
+#header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+.header-inner {
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 24px; height: 64px; max-width: 1400px; margin: 0 auto;
+}
+.logo-wrap {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.logo-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: #fff; flex-shrink: 0;
+}
+.logo-text { font-family: var(--font-display); line-height: 1.2; }
+.logo-text .school-name { font-weight: 700; font-size: 0.9rem; color: var(--primary); }
+.logo-text .school-sub { font-size: 0.7rem; color: var(--text-muted); }
+
+nav { flex: 1; display: flex; justify-content: center; }
+nav ul { list-style: none; display: flex; gap: 4px; }
+nav ul li a {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 12px; border-radius: var(--radius-sm);
+  font-size: 0.82rem; font-weight: 500; color: var(--text-secondary);
+  transition: all var(--transition); white-space: nowrap;
+}
+nav ul li a:hover, nav ul li a.active {
+  background: var(--primary);
+  color: #fff;
+}
+nav ul li a .nav-icon { font-size: 1rem; }
+
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.btn-icon {
+  width: 38px; height: 38px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg); border: 1px solid var(--border);
+  font-size: 1rem; color: var(--text-secondary);
+  transition: all var(--transition); cursor: pointer;
+}
+.btn-icon:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ============================================================
+   MOBILE NAV
+   ============================================================ */
+#mobile-nav {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 99;
+  background: var(--bg-card); border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+}
+.mobile-nav-inner { display: flex; justify-content: space-around; }
+.mobile-nav-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 12px; border-radius: var(--radius-sm);
+  font-size: 0.65rem; color: var(--text-muted); font-weight: 500;
+  cursor: pointer; transition: all var(--transition);
+}
+.mobile-nav-btn .mn-icon { font-size: 1.3rem; }
+.mobile-nav-btn.active { color: var(--primary); }
+.mobile-nav-btn.active .mn-icon { transform: translateY(-2px); }
+
+/* ============================================================
+   PAGES
+   ============================================================ */
+.page { display: none; min-height: calc(100vh - 64px); padding: 24px; max-width: 1400px; margin: 0 auto; }
+.page.active { display: block; animation: fadeInUp 0.35s ease; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ============================================================
+   HERO / BERANDA
+   ============================================================ */
+.hero-section {
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #1A237E 0%, #3949AB 40%, #00BCD4 100%);
+  padding: 48px 40px; position: relative; overflow: hidden;
+  margin-bottom: 32px;
+}
+.hero-section::before {
+  content: ''; position: absolute; top: -50px; right: -50px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.hero-section::after {
+  content: ''; position: absolute; bottom: -80px; left: 30%;
+  width: 250px; height: 250px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.hero-inner { display: flex; align-items: center; gap: 32px; position: relative; z-index: 1; }
+.hero-logo-wrap {
+  flex-shrink: 0; width: 110px; height: 110px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+  border: 3px solid rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center; font-size: 4rem;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.hero-info { flex: 1; color: #fff; }
+.hero-badge {
+  display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.2); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.5px; margin-bottom: 8px;
+}
+.hero-title { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
+.hero-subtitle { font-size: 0.9rem; opacity: 0.85; margin-bottom: 16px; }
+.hero-motto {
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-md); padding: 10px 16px;
+  font-style: italic; font-size: 0.85rem; opacity: 0.9;
+  max-width: 420px;
+}
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+.stat-card {
+  background: var(--bg-card); border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+  transition: all var(--transition);
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.stat-icon { font-size: 1.8rem; }
+.stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+
+.search-hero-wrap { position: relative; max-width: 600px; margin: 0 auto 24px; }
+.search-hero-wrap input {
+  width: 100%; padding: 14px 20px 14px 52px; border-radius: var(--radius-full);
+  border: 2px solid var(--border); background: var(--bg-card);
+  font-size: 0.95rem; color: var(--text-primary); outline: none;
+  box-shadow: var(--shadow-md); transition: border-color var(--transition);
+}
+.search-hero-wrap input:focus { border-color: var(--accent); }
+.search-hero-wrap .search-ic {
+  position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+  font-size: 1.2rem; color: var(--text-muted);
+}
+.search-results-drop {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+  background: var(--bg-card); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+  max-height: 300px; overflow-y: auto; z-index: 50;
+}
+.search-result-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  cursor: pointer; transition: background var(--transition);
+}
+.search-result-item:hover { background: var(--bg); }
+.search-result-item img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.search-result-item .sri-no-img {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 0.9rem;
+}
+.search-result-item .sri-info .sri-name { font-weight: 600; font-size: 0.9rem; }
+.search-result-item .sri-info .sri-mapel { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ============================================================
+   GURU GRID
+   ============================================================ */
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+.page-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--text-primary); }
+.page-title span { color: var(--accent); }
+
+.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.filter-bar select, .filter-bar input {
+  padding: 8px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--bg-card);
+  font-size: 0.85rem; color: var(--text-primary); outline: none;
+  transition: border-color var(--transition);
+}
+.filter-bar select:focus, .filter-bar input:focus { border-color: var(--accent); }
+
+.guru-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+.guru-card {
+  background: var(--bg-card); border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  cursor: pointer; transition: all var(--transition);
+  position: relative;
+}
+.guru-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+.guru-card-img {
+  width: 100%; aspect-ratio: 1; overflow: hidden;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+}
+.guru-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.guru-card-img .gc-initials { font-size: 2.5rem; font-weight: 700; color: #fff; font-family: var(--font-display); }
+.guru-card-body { padding: 14px; }
+.guru-card-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; color: var(--text-primary); }
+.guru-card-mapel { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
+.badge-wrap { display: flex; gap: 4px; flex-wrap: wrap; }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: var(--radius-full);
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.3px;
+}
+.badge-gt { background: #E3F2FD; color: #1565C0; }
+.badge-gtt { background: #FFF3E0; color: #E65100; }
+.badge-wali { background: #E8F5E9; color: #1B5E20; }
+.badge-kor { background: #F3E5F5; color: #4A148C; }
+.badge-oper { background: #E0F7FA; color: #006064; }
+.badge-gold { background: #FFF8E1; color: #F57F17; }
+.badge-head { background: #FCE4EC; color: #880E4F; }
+
+/* ============================================================
+   POPUP PROFIL GURU
+   ============================================================ */
+.overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center; padding: 16px;
+}
+.overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.popup-guru {
+  background: var(--bg-card); border-radius: var(--radius-xl);
+  width: 100%; max-width: 700px; max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow-xl); animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.popup-header-img {
+  height: 180px; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+}
+.popup-header-img img { width: 100%; height: 100%; object-fit: cover; }
+.popup-header-img .phead-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.5));
+}
+.popup-close-btn {
+  position: absolute; top: 12px; right: 12px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.3); color: #fff;
+  font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background var(--transition);
+}
+.popup-close-btn:hover { background: rgba(255,255,255,0.4); }
+.popup-avatar {
+  position: absolute; bottom: -40px; left: 28px;
+  width: 80px; height: 80px; border-radius: 50%;
+  border: 4px solid var(--bg-card); overflow: hidden;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; font-weight: 700; color: #fff;
+  box-shadow: var(--shadow-md);
+}
+.popup-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.popup-body { padding: 52px 28px 28px; }
+.popup-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--text-primary); }
+.popup-gelar { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; }
+.popup-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+
+.popup-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+.popup-info-item { display: flex; flex-direction: column; gap: 2px; }
+.popup-info-item .pii-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.popup-info-item .pii-val { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); }
+
+.popup-section-title {
+  font-family: var(--font-display); font-size: 0.95rem; font-weight: 700;
+  color: var(--primary); margin: 20px 0 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.popup-section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.tugas-list { display: flex; flex-direction: column; gap: 6px; }
+.tugas-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+  background: var(--bg); border-radius: var(--radius-sm);
+  font-size: 0.85rem; color: var(--text-primary);
+}
+.tugas-item::before { content: '•'; color: var(--accent); font-size: 1.2rem; }
+
+.prestasi-list { display: flex; flex-direction: column; gap: 6px; }
+.prestasi-item {
+  display: flex; align-items: flex-start; gap: 8px; padding: 8px 12px;
+  background: #FFF8E1; border-radius: var(--radius-sm); border-left: 3px solid var(--gold);
+}
+.prestasi-item .pi-icon { font-size: 1rem; flex-shrink: 0; }
+.prestasi-item .pi-text { font-size: 0.82rem; color: var(--text-primary); }
+
+.riwayat-list { display: flex; flex-direction: column; gap: 8px; }
+.riwayat-item {
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.riwayat-item .ri-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  margin-top: 5px; flex-shrink: 0;
+}
+.riwayat-item .ri-info .ri-tahun { font-size: 0.72rem; color: var(--text-muted); }
+.riwayat-item .ri-info .ri-jabatan { font-size: 0.85rem; font-weight: 600; }
+
+.galeri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.galeri-item {
+  aspect-ratio: 1; border-radius: var(--radius-sm); overflow: hidden;
+  background: var(--bg); display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; cursor: pointer;
+}
+.galeri-item img { width: 100%; height: 100%; object-fit: cover; }
+
+.sertif-list { display: flex; flex-direction: column; gap: 6px; }
+.sertif-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+  background: var(--bg); border-radius: var(--radius-sm); font-size: 0.82rem;
+}
+
+#qr-container { display: flex; justify-content: center; margin: 12px 0; }
+
+.popup-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+.btn-action {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 16px; border-radius: var(--radius-sm); border: none;
+  font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-wa { background: #25D366; color: #fff; }
+.btn-wa:hover { background: #128C7E; }
+.btn-tel { background: var(--info); color: #fff; }
+.btn-tel:hover { background: #1565C0; }
+.btn-email { background: var(--warning); color: #fff; }
+.btn-email:hover { background: #E65100; }
+.btn-print { background: var(--primary); color: #fff; }
+.btn-print:hover { background: var(--primary-light); }
+.btn-share { background: var(--bg); color: var(--text-primary); border: 1.5px solid var(--border); }
+.btn-share:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ============================================================
+   JADWAL
+   ============================================================ */
+.jadwal-table-wrap {
+  background: var(--bg-card); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  overflow: auto;
+}
+table { width: 100%; border-collapse: collapse; min-width: 600px; }
+thead th {
+  background: var(--primary); color: #fff; padding: 12px 16px;
+  font-size: 0.82rem; font-weight: 600; text-align: left;
+  white-space: nowrap;
+}
+thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+thead th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+tbody tr { border-bottom: 1px solid var(--border); transition: background var(--transition); }
+tbody tr:hover { background: var(--bg); }
+tbody td { padding: 12px 16px; font-size: 0.85rem; color: var(--text-primary); }
+
+/* ============================================================
+   DOKUMEN
+   ============================================================ */
+.dokumen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.dokumen-card {
+  background: var(--bg-card); border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  display: flex; gap: 14px; align-items: flex-start;
+  cursor: pointer; transition: all var(--transition);
+}
+.dokumen-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+.dok-icon {
+  width: 48px; height: 48px; border-radius: var(--radius-md); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+}
+.dok-icon.pdf { background: #FFEBEE; }
+.dok-icon.xls { background: #E8F5E9; }
+.dok-icon.img { background: #E3F2FD; }
+.dok-info .dok-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+.dok-info .dok-desc { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
+.dok-info .dok-size { font-size: 0.72rem; color: var(--text-muted); }
+.btn-download {
+  margin-top: 8px; padding: 6px 12px; border-radius: var(--radius-sm);
+  background: var(--primary); color: #fff; font-size: 0.75rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 4px;
+  transition: background var(--transition);
+}
+.btn-download:hover { background: var(--primary-light); }
+
+/* ============================================================
+   PENGUMUMAN
+   ============================================================ */
+.pengumuman-list { display: flex; flex-direction: column; gap: 16px; }
+.pengumuman-card {
+  background: var(--bg-card); border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.pengumuman-card:hover { box-shadow: var(--shadow-md); }
+.peng-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.peng-title { font-weight: 700; font-size: 1rem; color: var(--text-primary); }
+.peng-priority {
+  padding: 3px 10px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700;
+  flex-shrink: 0;
+}
+.prio-high { background: #FFEBEE; color: #C62828; }
+.prio-medium { background: #FFF3E0; color: #E65100; }
+.prio-low { background: #E8F5E9; color: #1B5E20; }
+.peng-body { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 10px; }
+.peng-meta { display: flex; gap: 12px; font-size: 0.75rem; color: var(--text-muted); }
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.dash-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.dash-stat {
+  background: var(--bg-card); border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  text-align: center; transition: all var(--transition);
+}
+.dash-stat:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.dash-stat .ds-icon { font-size: 2rem; margin-bottom: 8px; }
+.dash-stat .ds-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: var(--primary); }
+.dash-stat .ds-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.chart-card {
+  background: var(--bg-card); border-radius: var(--radius-lg); padding: 24px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+}
+.chart-title { font-weight: 700; font-size: 1rem; margin-bottom: 16px; color: var(--text-primary); }
+.chart-wrap { position: relative; height: 240px; }
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+#page-admin {
+  display: none; padding: 0;
+  flex-direction: row; min-height: calc(100vh - 64px);
+  max-width: 100%;
+}
+#page-admin.active { display: flex; }
+
+.admin-sidebar {
+  width: 240px; flex-shrink: 0; background: var(--bg-sidebar);
+  padding: 24px 16px; display: flex; flex-direction: column; gap: 4px;
+  position: sticky; top: 64px; height: calc(100vh - 64px); overflow-y: auto;
+  transition: background var(--transition);
+}
+.admin-sidebar-title {
+  font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
+  color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px;
+  padding: 12px 12px 6px; margin-top: 8px;
+}
+.admin-sidebar-btn {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border-radius: var(--radius-sm); color: rgba(255,255,255,0.65);
+  font-size: 0.85rem; font-weight: 500; cursor: pointer;
+  transition: all var(--transition);
+}
+.admin-sidebar-btn:hover, .admin-sidebar-btn.active {
+  background: rgba(255,255,255,0.15); color: #fff;
+}
+.admin-sidebar-btn .asb-icon { font-size: 1.1rem; width: 20px; text-align: center; }
+
+.admin-content { flex: 1; padding: 28px; background: var(--bg); overflow-x: hidden; }
+.admin-panel { display: none; animation: fadeInUp 0.3s ease; }
+.admin-panel.active { display: block; }
+
+.admin-panel-title {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+  color: var(--text-primary); margin-bottom: 24px;
+}
+
+/* Form styling */
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-label { font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); }
+.form-input {
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--bg-input);
+  font-size: 0.9rem; color: var(--text-primary); outline: none;
+  transition: border-color var(--transition);
+}
+.form-input:focus { border-color: var(--accent); }
+.form-select {
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--bg-input);
+  font-size: 0.9rem; color: var(--text-primary); outline: none;
+  appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+  transition: border-color var(--transition);
+}
+.form-select:focus { border-color: var(--accent); }
+.form-textarea {
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--bg-input);
+  font-size: 0.9rem; color: var(--text-primary); outline: none;
+  resize: vertical; min-height: 80px;
+  transition: border-color var(--transition);
+}
+.form-textarea:focus { border-color: var(--accent); }
+
+.upload-zone {
+  border: 2px dashed var(--border); border-radius: var(--radius-md);
+  padding: 32px; text-align: center; cursor: pointer;
+  transition: all var(--transition); background: var(--bg-input);
+}
+.upload-zone:hover { border-color: var(--accent); background: rgba(0,188,212,0.05); }
+.upload-zone-icon { font-size: 2.5rem; margin-bottom: 8px; }
+.upload-zone-text { font-size: 0.85rem; color: var(--text-muted); }
+
+.btn-primary {
+  padding: 11px 24px; border-radius: var(--radius-sm);
+  background: var(--primary); color: #fff; font-size: 0.9rem; font-weight: 600;
+  border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: all var(--transition); box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover { background: var(--primary-light); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.btn-secondary {
+  padding: 11px 24px; border-radius: var(--radius-sm);
+  background: var(--bg-card); color: var(--text-primary); font-size: 0.9rem; font-weight: 600;
+  border: 1.5px solid var(--border); cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: all var(--transition);
+}
+.btn-secondary:hover { background: var(--bg); }
+.btn-danger {
+  padding: 11px 24px; border-radius: var(--radius-sm);
+  background: var(--danger); color: #fff; font-size: 0.9rem; font-weight: 600;
+  border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: all var(--transition);
+}
+.btn-danger:hover { background: #C62828; }
+.btn-success {
+  padding: 11px 24px; border-radius: var(--radius-sm);
+  background: var(--success); color: #fff; font-size: 0.9rem; font-weight: 600;
+  border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: all var(--transition);
+}
+.btn-success:hover { background: #2E7D32; }
+
+.action-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+
+/* Data Table Admin */
+.data-table-wrap {
+  background: var(--bg-card); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border); overflow: auto;
+}
+.table-actions { display: flex; gap: 6px; }
+.btn-edit, .btn-del {
+  padding: 5px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+  border: none; transition: all var(--transition);
+}
+.btn-edit { background: var(--info); color: #fff; }
+.btn-edit:hover { background: #1565C0; }
+.btn-del { background: var(--danger); color: #fff; }
+.btn-del:hover { background: #C62828; }
+
+/* Riwayat Aktivitas */
+.aktivitas-list { display: flex; flex-direction: column; gap: 10px; }
+.aktivitas-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--bg-card); border-radius: var(--radius-md); padding: 14px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+}
+.akt-icon {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1rem;
+}
+.akt-add { background: #E8F5E9; }
+.akt-edit { background: #E3F2FD; }
+.akt-del { background: #FFEBEE; }
+.akt-info .akt-text { font-size: 0.85rem; font-weight: 500; color: var(--text-primary); }
+.akt-info .akt-time { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+/* Import/Export */
+.import-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.import-step {
+  background: var(--bg-card); border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow-sm); text-align: center; border: 1px solid var(--border);
+}
+.is-num {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff; font-weight: 700; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 10px;
+}
+.is-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+.is-desc { font-size: 0.78rem; color: var(--text-muted); }
+
+/* Settings */
+.settings-section {
+  background: var(--bg-card); border-radius: var(--radius-lg); padding: 24px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 20px;
+}
+.settings-section-title {
+  font-weight: 700; font-size: 1rem; color: var(--text-primary);
+  margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+
+/* ============================================================
+   TOAST NOTIFICATIONS
+   ============================================================ */
+#toast-container {
+  position: fixed; top: 80px; right: 20px; z-index: 9998;
+  display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+}
+.toast {
+  padding: 12px 20px; border-radius: var(--radius-md);
+  background: var(--bg-card); color: var(--text-primary);
+  box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+  font-size: 0.85rem; font-weight: 500;
+  display: flex; align-items: center; gap: 8px;
+  min-width: 240px; max-width: 360px;
+  animation: toastIn 0.3s ease; pointer-events: all;
+}
+.toast.success { border-left: 4px solid var(--success); }
+.toast.error { border-left: 4px solid var(--danger); }
+.toast.info { border-left: 4px solid var(--info); }
+.toast.warning { border-left: 4px solid var(--warning); }
+.toast-exit { animation: toastOut 0.3s ease forwards; }
+@keyframes toastIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes toastOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100px); opacity: 0; } }
+
+/* ============================================================
+   SKELETON LOADING
+   ============================================================ */
+.skeleton { background: linear-gradient(90deg, var(--border) 25%, var(--bg) 50%, var(--border) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-sm); }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.skeleton-card { background: var(--bg-card); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.sk-img { width: 100%; aspect-ratio: 1; }
+.sk-body { padding: 14px; }
+.sk-line { height: 12px; border-radius: 6px; margin-bottom: 8px; }
+.sk-line.w80 { width: 80%; }
+.sk-line.w60 { width: 60%; }
+.sk-line.w40 { width: 40%; }
+
+/* ============================================================
+   EMPTY & ERROR STATES
+   ============================================================ */
+.empty-state {
+  text-align: center; padding: 60px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.empty-state .es-icon { font-size: 4rem; }
+.empty-state h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
+.empty-state p { font-size: 0.85rem; color: var(--text-muted); max-width: 300px; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  nav { display: none; }
+  #mobile-nav { display: block; }
+  .page { padding-bottom: 80px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .popup-info-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .import-steps { grid-template-columns: 1fr; }
+  .admin-sidebar { display: none; }
+  .admin-content { padding: 16px; }
+}
+@media (max-width: 640px) {
+  .page { padding: 16px; }
+  .hero-section { padding: 28px 20px; }
+  .hero-inner { flex-direction: column; text-align: center; }
+  .hero-logo-wrap { width: 80px; height: 80px; font-size: 3rem; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .guru-grid { grid-template-columns: repeat(2, 1fr); }
+  .popup-actions { justify-content: center; }
+  .action-bar { flex-direction: column; }
+}
+@media (max-width: 400px) {
+  .guru-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  #header, #mobile-nav, .popup-actions, .popup-close-btn { display: none !important; }
+  .overlay { position: static !important; background: none !important; display: block !important; padding: 0 !important; }
+  .popup-guru { max-height: none !important; box-shadow: none !important; }
+}
+
+/* ============================================================
+   MISC UTILITIES
+   ============================================================ */
+.flex { display: flex; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.text-center { text-align: center; }
+.w-full { width: 100%; }
+.color-primary { color: var(--primary); }
+.color-accent { color: var(--accent); }
+.color-muted { color: var(--text-muted); }
+.font-bold { font-weight: 700; }
+.text-sm { font-size: 0.85rem; }
+
+/* Chip for mapel */
+.mapel-chip {
+  display: inline-block; padding: 3px 10px; border-radius: var(--radius-full);
+  font-size: 0.7rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== LOADING SCREEN ==================== -->
+<div id="loading-screen">
+  <div class="load-logo">🏫</div>
+  <h2>Portal Guru Digital<br>SMP Khairunnas Tuban</h2>
+  <div class="load-bar"></div>
+</div>
+
+<!-- ==================== TOAST CONTAINER ==================== -->
+<div id="toast-container"></div>
+
+<!-- ==================== HEADER ==================== -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <div class="logo-icon">🏫</div>
+      <div class="logo-text">
+        <div class="school-name">SMP Khairunnas</div>
+        <div class="school-sub">Portal Guru Digital</div>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#" class="nav-link active" data-page="beranda"><span class="nav-icon">🏠</span> Beranda</a></li>
+        <li><a href="#" class="nav-link" data-page="guru"><span class="nav-icon">👨‍🏫</span> Guru</a></li>
+        <li><a href="#" class="nav-link" data-page="jadwal"><span class="nav-icon">📅</span> Jadwal</a></li>
+        <li><a href="#" class="nav-link" data-page="pengumuman"><span class="nav-icon">📢</span> Pengumuman</a></li>
+        <li><a href="#" class="nav-link" data-page="dokumen"><span class="nav-icon">📁</span> Dokumen</a></li>
+        <li><a href="#" class="nav-link" data-page="dashboard"><span class="nav-icon">📊</span> Dashboard</a></li>
+        <li><a href="#" class="nav-link" data-page="admin"><span class="nav-icon">⚙</span> Admin</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icon" id="btn-theme" title="Toggle Dark Mode">🌙</button>
+      <button class="btn-icon" data-page="admin" onclick="navigateTo('admin')" title="Admin Panel">⚙</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== MOBILE NAV ==================== -->
+<nav id="mobile-nav">
+  <div class="mobile-nav-inner">
+    <button class="mobile-nav-btn active" data-page="beranda"><span class="mn-icon">🏠</span>Beranda</button>
+    <button class="mobile-nav-btn" data-page="guru"><span class="mn-icon">👨‍🏫</span>Guru</button>
+    <button class="mobile-nav-btn" data-page="jadwal"><span class="mn-icon">📅</span>Jadwal</button>
+    <button class="mobile-nav-btn" data-page="pengumuman"><span class="mn-icon">📢</span>Info</button>
+    <button class="mobile-nav-btn" data-page="dashboard"><span class="mn-icon">📊</span>Dashboard</button>
+    <button class="mobile-nav-btn" data-page="admin"><span class="mn-icon">⚙</span>Admin</button>
+  </div>
+</nav>
+
+<!-- ==================== BERANDA ==================== -->
+<main id="page-beranda" class="page active">
+  <!-- Hero -->
+  <div class="hero-section">
+    <div class="hero-inner">
+      <div class="hero-logo-wrap" id="hero-logo-emoji">🏫</div>
+      <div class="hero-info">
+        <div class="hero-badge">✨ Portal Resmi Tenaga Pendidik</div>
+        <h1 class="hero-title" id="hero-school-name">SMP Khairunnas Tuban</h1>
+        <p class="hero-subtitle" id="hero-school-address">Jl. KH. Ahmad Dahlan No. 12, Tuban, Jawa Timur</p>
+        <div class="hero-motto" id="hero-school-motto">
+          "Mendidik dengan Ilmu, Membimbing dengan Akhlak, Berprestasi dengan Iman"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">👨‍🏫</div>
+      <div class="stat-num" id="stat-total-guru">0</div>
+      <div class="stat-label">Total Guru</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-num" id="stat-wali-kelas">0</div>
+      <div class="stat-label">Wali Kelas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-num" id="stat-koordinator">0</div>
+      <div class="stat-label">Koordinator</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-num" id="stat-tim">0</div>
+      <div class="stat-label">Anggota Tim</div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-hero-wrap">
+    <span class="search-ic">🔍</span>
+    <input type="text" id="search-home" placeholder="Cari nama guru, mata pelajaran, kelas...">
+    <div class="search-results-drop" id="search-drop" style="display:none;"></div>
+  </div>
+
+  <!-- Quick guru preview -->
+  <div class="page-header">
+    <h2 class="page-title">Guru <span>Terbaru</span></h2>
+    <button class="btn-primary" onclick="navigateTo('guru')" style="padding:8px 16px;font-size:0.82rem;">Lihat Semua →</button>
+  </div>
+  <div class="guru-grid" id="guru-grid-home"></div>
+</main>
+
+<!-- ==================== GURU ==================== -->
+<main id="page-guru" class="page">
+  <div class="page-header">
+    <h2 class="page-title">Data <span>Guru</span></h2>
+    <div style="font-size:0.85rem;color:var(--text-muted);" id="guru-count-label">Menampilkan 0 guru</div>
+  </div>
+  <div class="filter-bar">
+    <input type="text" id="search-guru" placeholder="🔍 Cari guru...">
+    <select id="filter-mapel">
+      <option value="">Semua Mapel</option>
+    </select>
+    <select id="filter-status">
+      <option value="">Semua Status</option>
+      <option value="Guru Tetap">Guru Tetap</option>
+      <option value="Guru Tidak Tetap">Guru Tidak Tetap</option>
+    </select>
+    <select id="filter-badge">
+      <option value="">Semua Peran</option>
+      <option value="Wali Kelas">Wali Kelas</option>
+      <option value="Koordinator">Koordinator</option>
+      <option value="Operator">Operator</option>
+    </select>
+  </div>
+  <div class="guru-grid" id="guru-grid-main"></div>
+</main>
+
+<!-- ==================== JADWAL ==================== -->
+<main id="page-jadwal" class="page">
+  <div class="page-header">
+    <h2 class="page-title">Jadwal <span>Mengajar</span></h2>
+  </div>
+  <div class="filter-bar mb-24">
+    <select id="jadwal-guru-filter">
+      <option value="">Semua Guru</option>
+    </select>
+    <select id="jadwal-hari-filter">
+      <option value="">Semua Hari</option>
+      <option value="Senin">Senin</option>
+      <option value="Selasa">Selasa</option>
+      <option value="Rabu">Rabu</option>
+      <option value="Kamis">Kamis</option>
+      <option value="Jumat">Jumat</option>
+      <option value="Sabtu">Sabtu</option>
+    </select>
+  </div>
+  <div class="jadwal-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nama Guru</th>
+          <th>Hari</th>
+          <th>Jam</th>
+          <th>Kelas</th>
+          <th>Ruang</th>
+          <th>Mata Pelajaran</th>
+        </tr>
+      </thead>
+      <tbody id="jadwal-tbody"></tbody>
+    </table>
+  </div>
+</main>
+
+<!-- ==================== PENGUMUMAN ==================== -->
+<main id="page-pengumuman" class="page">
+  <div class="page-header">
+    <h2 class="page-title">📢 <span>Pengumuman</span></h2>
+    <button class="btn-primary" onclick="openPengumumanForm()">+ Buat Pengumuman</button>
+  </div>
+  <div class="pengumuman-list" id="pengumuman-list"></div>
+</main>
+
+<!-- ==================== DOKUMEN ==================== -->
+<main id="page-dokumen" class="page">
+  <div class="page-header">
+    <h2 class="page-title">📁 <span>Dokumen</span></h2>
+  </div>
+  <div class="dokumen-grid" id="dokumen-grid"></div>
+</main>
+
+<!-- ==================== DASHBOARD ==================== -->
+<main id="page-dashboard" class="page">
+  <div class="page-header">
+    <h2 class="page-title">📊 <span>Dashboard</span></h2>
+  </div>
+  <div class="dash-stats" id="dash-stats"></div>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-title">📊 Distribusi Status Guru</div>
+      <div class="chart-wrap"><canvas id="chart-status"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">📚 Distribusi Mata Pelajaran</div>
+      <div class="chart-wrap"><canvas id="chart-mapel"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">🎯 Distribusi Tugas Tambahan</div>
+      <div class="chart-wrap"><canvas id="chart-tugas"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">📋 Distribusi Kelas Wali</div>
+      <div class="chart-wrap"><canvas id="chart-wali"></canvas></div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== ADMIN ==================== -->
+<main id="page-admin" class="page">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-title">Data</div>
+    <button class="admin-sidebar-btn active" data-panel="panel-guru-list">📋 Daftar Guru</button>
+    <button class="admin-sidebar-btn" data-panel="panel-tambah-guru">➕ Tambah Guru</button>
+    <button class="admin-sidebar-btn" data-panel="panel-pengumuman-admin">📢 Pengumuman</button>
+    <div class="admin-sidebar-title">Import / Export</div>
+    <button class="admin-sidebar-btn" data-panel="panel-import">📥 Import Excel</button>
+    <button class="admin-sidebar-btn" data-panel="panel-export">📤 Export Excel</button>
+    <div class="admin-sidebar-title">Pengaturan</div>
+    <button class="admin-sidebar-btn" data-panel="panel-settings">⚙️ Pengaturan Sekolah</button>
+    <button class="admin-sidebar-btn" data-panel="panel-aktivitas">🕐 Riwayat Aktivitas</button>
+    <div class="admin-sidebar-title">Lainnya</div>
+    <button class="admin-sidebar-btn" data-panel="panel-backup">💾 Backup & Restore</button>
+  </aside>
+
+  <!-- Content -->
+  <div class="admin-content">
+
+    <!-- Panel: Daftar Guru -->
+    <div class="admin-panel active" id="panel-guru-list">
+      <h2 class="admin-panel-title">📋 Daftar Guru</h2>
+      <div class="action-bar">
+        <input type="text" class="form-input" id="admin-search-guru" placeholder="🔍 Cari guru..." style="max-width:300px;">
+        <button class="btn-primary" onclick="openPanel('panel-tambah-guru')">➕ Tambah Guru</button>
+        <button class="btn-success" onclick="exportExcelSimple()">📤 Export</button>
+      </div>
+      <div class="data-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Foto</th>
+              <th>Nama</th>
+              <th>Mapel</th>
+              <th>Status</th>
+              <th>Badge</th>
+              <th>HP</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="admin-guru-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Panel: Tambah / Edit Guru -->
+    <div class="admin-panel" id="panel-tambah-guru">
+      <h2 class="admin-panel-title" id="form-guru-title">➕ Tambah Guru</h2>
+      <input type="hidden" id="form-guru-id">
+      <div style="background:var(--bg-card);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm);border:1px solid var(--border);">
+        <!-- Foto Upload -->
+        <div class="mb-24">
+          <div class="form-label" style="margin-bottom:8px;">Foto Guru</div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div id="foto-preview" style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;overflow:hidden;flex-shrink:0;">
+              👤
+            </div>
+            <div>
+              <button class="btn-secondary" onclick="document.getElementById('foto-input').click()">📷 Pilih Foto</button>
+              <input type="file" id="foto-input" accept="image/*" style="display:none;" onchange="handleFotoUpload(this)">
+              <p style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;">JPG, PNG. Maks 2MB</p>
+            </div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap *</label>
+            <input type="text" class="form-input" id="f-nama" placeholder="Nama lengkap guru">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gelar</label>
+            <input type="text" class="form-input" id="f-gelar" placeholder="Misal: S.Pd., M.Pd.">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mata Pelajaran *</label>
+            <input type="text" class="form-input" id="f-mapel" placeholder="Mata pelajaran yang diampu">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status *</label>
+            <select class="form-select" id="f-status">
+              <option value="Guru Tetap">Guru Tetap</option>
+              <option value="Guru Tidak Tetap">Guru Tidak Tetap</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nomor HP / WA</label>
+            <input type="text" class="form-input" id="f-hp" placeholder="08xxxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="f-email" placeholder="email@sekolah.ac.id">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Wali Kelas</label>
+            <input type="text" class="form-input" id="f-wali" placeholder="Misal: 7A, 8B (kosongkan jika bukan)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Badge / Peran</label>
+            <select class="form-select" id="f-badge">
+              <option value="">— Pilih Badge —</option>
+              <option value="Wali Kelas">Wali Kelas</option>
+              <option value="Koordinator">Koordinator</option>
+              <option value="Operator">Operator</option>
+              <option value="Kepala Sekolah">Kepala Sekolah</option>
+              <option value="Wakasek">Wakasek</option>
+              <option value="Bendahara">Bendahara</option>
+              <option value="Staf TU">Staf TU</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tugas Tambahan 1</label>
+            <input type="text" class="form-input" id="f-tugas1" placeholder="Misal: Pembina OSIS">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tugas Tambahan 2</label>
+            <input type="text" class="form-input" id="f-tugas2" placeholder="Misal: Koordinator UAS">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tugas Tambahan 3</label>
+            <input type="text" class="form-input" id="f-tugas3" placeholder="Misal: Tim Akreditasi">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Prestasi</label>
+            <input type="text" class="form-input" id="f-prestasi" placeholder="Pisahkan dengan koma">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Riwayat Jabatan</label>
+            <textarea class="form-textarea" id="f-riwayat" placeholder="Tahun - Jabatan (satu per baris)"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:20px;">
+          <button class="btn-primary" onclick="saveGuru()">💾 Simpan</button>
+          <button class="btn-secondary" onclick="resetGuruForm()">🔄 Reset</button>
+          <button class="btn-secondary" onclick="openPanel('panel-guru-list')">← Kembali</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: Pengumuman Admin -->
+    <div class="admin-panel" id="panel-pengumuman-admin">
+      <h2 class="admin-panel-title">📢 Kelola Pengumuman</h2>
+      <div style="background:var(--bg-card);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm);border:1px solid var(--border);margin-bottom:20px;">
+        <h3 style="font-weight:700;margin-bottom:16px;font-size:0.95rem;">Buat Pengumuman Baru</h3>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label">Judul *</label>
+            <input type="text" class="form-input" id="pa-judul" placeholder="Judul pengumuman">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Isi Pengumuman *</label>
+            <textarea class="form-textarea" id="pa-isi" rows="4" placeholder="Isi pengumuman..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Prioritas</label>
+            <select class="form-select" id="pa-prioritas">
+              <option value="low">Rendah</option>
+              <option value="medium">Sedang</option>
+              <option value="high">Tinggi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lampiran (opsional)</label>
+            <input type="text" class="form-input" id="pa-lampiran" placeholder="URL atau nama file">
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn-primary" onclick="savePengumuman()">📢 Posting</button>
+        </div>
+      </div>
+      <div class="pengumuman-list" id="admin-peng-list"></div>
+    </div>
+
+    <!-- Panel: Import -->
+    <div class="admin-panel" id="panel-import">
+      <h2 class="admin-panel-title">📥 Import Data Guru</h2>
+      <div class="import-steps">
+        <div class="import-step">
+          <div class="is-num">1</div>
+          <div class="is-title">Download Template</div>
+          <div class="is-desc">Download file Excel template yang sudah tersedia</div>
+          <button class="btn-primary" style="margin-top:12px;" onclick="downloadTemplate()">📄 Download</button>
+        </div>
+        <div class="import-step">
+          <div class="is-num">2</div>
+          <div class="is-title">Isi Data</div>
+          <div class="is-desc">Isi data guru sesuai kolom dalam template</div>
+        </div>
+        <div class="import-step">
+          <div class="is-num">3</div>
+          <div class="is-title">Upload File</div>
+          <div class="is-desc">Upload file Excel yang sudah diisi</div>
+          <button class="btn-secondary" style="margin-top:12px;" onclick="document.getElementById('import-file').click()">📤 Upload</button>
+          <input type="file" id="import-file" accept=".csv,.txt" style="display:none;" onchange="importCSV(this)">
+        </div>
+      </div>
+      <div style="background:var(--bg-card);border-radius:var(--radius-lg);padding:20px;border:1px solid var(--border);">
+        <h3 style="font-weight:700;margin-bottom:10px;font-size:0.9rem;">📝 Format Kolom Template</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="badge badge-gt">Nama</span>
+          <span class="badge badge-gt">Gelar</span>
+          <span class="badge badge-gt">Mapel</span>
+          <span class="badge badge-gt">Status</span>
+          <span class="badge badge-gt">HP</span>
+          <span class="badge badge-gt">Email</span>
+          <span class="badge badge-gt">WaliKelas</span>
+          <span class="badge badge-gt">Badge</span>
+          <span class="badge badge-gt">Tugas1</span>
+          <span class="badge badge-gt">Tugas2</span>
+          <span class="badge badge-gt">Tugas3</span>
+          <span class="badge badge-gt">Prestasi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: Export -->
+    <div class="admin-panel" id="panel-export">
+      <h2 class="admin-panel-title">📤 Export Data Guru</h2>
+      <div style="background:var(--bg-card);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm);border:1px solid var(--border);">
+        <div style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:20px;">
+          Export seluruh data guru ke format CSV yang dapat dibuka di Excel.
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="exportExcelSimple()">📤 Export CSV</button>
+          <button class="btn-secondary" onclick="exportJSON()">📋 Export JSON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: Settings -->
+    <div class="admin-panel" id="panel-settings">
+      <h2 class="admin-panel-title">⚙️ Pengaturan Sekolah</h2>
+      <div class="settings-section">
+        <div class="settings-section-title">🏫 Informasi Sekolah</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nama Sekolah</label>
+            <input type="text" class="form-input" id="s-nama" placeholder="Nama sekolah">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Motto Sekolah</label>
+            <input type="text" class="form-input" id="s-motto" placeholder="Motto sekolah">
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Alamat</label>
+            <input type="text" class="form-input" id="s-alamat" placeholder="Alamat lengkap">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="s-email" placeholder="email@sekolah.ac.id">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Website</label>
+            <input type="text" class="form-input" id="s-web" placeholder="https://www.sekolah.sch.id">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nomor Telepon</label>
+            <input type="text" class="form-input" id="s-telp" placeholder="(0356) xxxxxx">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tahun Ajaran</label>
+            <input type="text" class="form-input" id="s-tahun" placeholder="2024/2025">
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-top:16px;" onclick="saveSettings()">💾 Simpan Pengaturan</button>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title">🌓 Tema Tampilan</div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn-primary" onclick="setTheme('light')">☀️ Light Mode</button>
+          <button class="btn-secondary" onclick="setTheme('dark')">🌙 Dark Mode</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: Aktivitas -->
+    <div class="admin-panel" id="panel-aktivitas">
+      <h2 class="admin-panel-title">🕐 Riwayat Aktivitas</h2>
+      <div class="action-bar">
+        <button class="btn-danger" onclick="clearAktivitas()">🗑️ Hapus Riwayat</button>
+      </div>
+      <div class="aktivitas-list" id="aktivitas-list"></div>
+    </div>
+
+    <!-- Panel: Backup -->
+    <div class="admin-panel" id="panel-backup">
+      <h2 class="admin-panel-title">💾 Backup & Restore</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+        <div class="settings-section">
+          <div class="settings-section-title">💾 Backup Data</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">
+            Simpan seluruh data aplikasi ke file JSON untuk backup.
+          </p>
+          <button class="btn-primary" onclick="backupData()">💾 Download Backup</button>
+        </div>
+        <div class="settings-section">
+          <div class="settings-section-title">🔄 Restore Data</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">
+            Pulihkan data dari file backup JSON.
+          </p>
+          <button class="btn-secondary" onclick="document.getElementById('restore-file').click()">📂 Pilih File Backup</button>
+          <input type="file" id="restore-file" accept=".json" style="display:none;" onchange="restoreData(this)">
+        </div>
+        <div class="settings-section">
+          <div class="settings-section-title">⚠️ Reset Data</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">
+            Hapus semua data dan kembalikan ke pengaturan awal. <strong>Tidak dapat dibatalkan!</strong>
+          </p>
+          <button class="btn-danger" onclick="resetAllData()">🗑️ Reset Semua Data</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /admin-content -->
+</main>
+
+<!-- ==================== POPUP PROFIL GURU ==================== -->
+<div class="overlay" id="overlay-guru">
+  <div class="popup-guru" id="popup-guru">
+    <div class="popup-header-img" id="popup-header-img">
+      <div class="phead-overlay"></div>
+      <button class="popup-close-btn" onclick="closePopupGuru()">✕</button>
+      <div class="popup-avatar" id="popup-avatar"></div>
+    </div>
+    <div class="popup-body">
+      <div class="popup-name" id="popup-name">—</div>
+      <div class="popup-gelar" id="popup-gelar">—</div>
+      <div class="popup-badges" id="popup-badges"></div>
+      <div class="popup-info-grid">
+        <div class="popup-info-item">
+          <div class="pii-label">Mata Pelajaran</div>
+          <div class="pii-val" id="popup-mapel">—</div>
+        </div>
+        <div class="popup-info-item">
+          <div class="pii-label">Status</div>
+          <div class="pii-val" id="popup-status">—</div>
+        </div>
+        <div class="popup-info-item">
+          <div class="pii-label">Nomor HP</div>
+          <div class="pii-val" id="popup-hp">—</div>
+        </div>
+        <div class="popup-info-item">
+          <div class="pii-label">Email</div>
+          <div class="pii-val" id="popup-email">—</div>
+        </div>
+        <div class="popup-info-item">
+          <div class="pii-label">Wali Kelas</div>
+          <div class="pii-val" id="popup-wali">—</div>
+        </div>
+      </div>
+      <div id="popup-tugas-section">
+        <div class="popup-section-title">📋 Tugas Tambahan</div>
+        <div class="tugas-list" id="popup-tugas"></div>
+      </div>
+      <div id="popup-riwayat-section">
+        <div class="popup-section-title">📅 Riwayat Jabatan</div>
+        <div class="riwayat-list" id="popup-riwayat"></div>
+      </div>
+      <div id="popup-prestasi-section">
+        <div class="popup-section-title">🏆 Prestasi</div>
+        <div class="prestasi-list" id="popup-prestasi"></div>
+      </div>
+      <div>
+        <div class="popup-section-title">📱 QR Code Profil</div>
+        <div id="qr-container"></div>
+        <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);">Scan untuk melihat profil guru ini</p>
+      </div>
+      <div class="popup-actions" id="popup-actions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== POPUP PENGUMUMAN FORM ==================== -->
+<div class="overlay" id="overlay-peng">
+  <div class="popup-guru" style="max-width:500px;">
+    <div style="padding:24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-family:var(--font-display);font-weight:700;">📢 Buat Pengumuman</h3>
+      <button onclick="closePengumumanForm()" style="font-size:1.3rem;cursor:pointer;color:var(--text-muted);">✕</button>
+    </div>
+    <div style="padding:24px;">
+      <div class="form-group" style="margin-bottom:12px;">
+        <label class="form-label">Judul *</label>
+        <input type="text" class="form-input" id="qf-judul" placeholder="Judul pengumuman">
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label class="form-label">Isi Pengumuman *</label>
+        <textarea class="form-textarea" id="qf-isi" rows="4" placeholder="Isi pengumuman..."></textarea>
+      </div>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">Prioritas</label>
+        <select class="form-select" id="qf-prioritas">
+          <option value="low">Rendah</option>
+          <option value="medium">Sedang</option>
+          <option value="high">Tinggi</option>
+        </select>
+      </div>
+      <button class="btn-primary w-full" onclick="saveQfPengumuman()">📢 Posting Sekarang</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA STORE
+// ============================================================
+const DB = {
+  get: (key, def = null) => {
+    try {
+      const v = localStorage.getItem('pgd_' + key);
+      return v ? JSON.parse(v) : def;
+    } catch { return def; }
+  },
+  set: (key, val) => {
+    try { localStorage.setItem('pgd_' + key, JSON.stringify(val)); } catch {}
+  }
+};
+
+// ============================================================
+// DEFAULT DATA
+// ============================================================
+const DEFAULT_SETTINGS = {
+  namaSekolah: 'SMP Khairunnas Tuban',
+  motto: 'Mendidik dengan Ilmu, Membimbing dengan Akhlak, Berprestasi dengan Iman',
+  alamat: 'Jl. KH. Ahmad Dahlan No. 12, Tuban, Jawa Timur',
+  email: 'info@smpkhairunnas-tuban.sch.id',
+  website: 'https://smpkhairunnas-tuban.sch.id',
+  telp: '(0356) 321234',
+  tahunAjaran: '2024/2025',
+  logo: ''
+};
+
+const DEFAULT_GURU = [
+  { id: '1', nama: 'Ahmad Fauzi', gelar: 'S.Pd., M.Pd.', mapel: 'Matematika', status: 'Guru Tetap', hp: '081234567890', email: 'fauzi@sekolah.id', wali: '7A', badge: 'Wali Kelas', tugas1: 'Koordinator Kurikulum', tugas2: 'Pembina Olimpiade Sains', tugas3: '', prestasi: 'Guru Berprestasi Kab. Tuban 2023,Juara 1 LKG Tingkat Provinsi', riwayat: '2018 - Guru Matematika\n2020 - Koordinator Kelas 7\n2022 - Koordinator Kurikulum', foto: '', galeri: [] },
+  { id: '2', nama: 'Siti Aminah', gelar: 'S.Pd.', mapel: 'Bahasa Indonesia', status: 'Guru Tetap', hp: '081298765432', email: 'aminah@sekolah.id', wali: '8B', badge: 'Wali Kelas', tugas1: 'Pembina Pramuka', tugas2: '', tugas3: '', prestasi: 'Guru Teladan 2022', riwayat: '2019 - Guru B. Indonesia\n2021 - Wali Kelas 8B', foto: '', galeri: [] },
+  { id: '3', nama: 'Budi Santoso', gelar: 'S.Pd., M.Si.', mapel: 'IPA', status: 'Guru Tetap', hp: '08567891234', email: 'budi@sekolah.id', wali: '', badge: 'Koordinator', tugas1: 'Koordinator Laboratorium', tugas2: 'Tim Akreditasi', tugas3: 'Pembina KIR', prestasi: '', riwayat: '2015 - Guru IPA\n2019 - Koordinator Lab', foto: '', galeri: [] },
+  { id: '4', nama: 'Dewi Rahayu', gelar: 'S.Pd.', mapel: 'Bahasa Inggris', status: 'Guru Tidak Tetap', hp: '082345678901', email: 'dewi@sekolah.id', wali: '9A', badge: 'Wali Kelas', tugas1: 'Pembina English Club', tugas2: '', tugas3: '', prestasi: 'Lolos Beasiswa BPPT 2021', riwayat: '2020 - Guru B. Inggris GTT', foto: '', galeri: [] },
+  { id: '5', nama: 'Eko Prasetyo', gelar: 'S.Pd.', mapel: 'PJOK', status: 'Guru Tetap', hp: '081367892345', email: 'eko@sekolah.id', wali: '', badge: 'Operator', tugas1: 'Operator Dapodik', tugas2: 'Admin Website Sekolah', tugas3: '', prestasi: '', riwayat: '2017 - Guru PJOK\n2020 - Operator Dapodik', foto: '', galeri: [] },
+  { id: '6', nama: 'Fatimah Zahra', gelar: 'S.Ag., M.Pd.I.', mapel: 'PAI', status: 'Guru Tetap', hp: '085456789012', email: 'fatimah@sekolah.id', wali: '7B', badge: 'Wali Kelas', tugas1: 'Koordinator Keagamaan', tugas2: 'Pembina Rohis', tugas3: '', prestasi: 'Guru PAI Teladan 2023', riwayat: '2016 - Guru PAI\n2018 - Koordinator Keagamaan', foto: '', galeri: [] },
+  { id: '7', nama: 'Guntur Wibowo', gelar: 'S.Pd.', mapel: 'IPS', status: 'Guru Tidak Tetap', hp: '082567890123', email: 'guntur@sekolah.id', wali: '8A', badge: 'Wali Kelas', tugas1: 'Pembina Seni', tugas2: '', tugas3: '', prestasi: '', riwayat: '2021 - Guru IPS GTT', foto: '', galeri: [] },
+  { id: '8', nama: 'Heni Lestari', gelar: 'S.Pd.', mapel: 'Matematika', status: 'Guru Tetap', hp: '08167891234', email: 'heni@sekolah.id', wali: '9B', badge: 'Wali Kelas', tugas1: 'Bendahara Sekolah', tugas2: '', tugas3: '', prestasi: '', riwayat: '2018 - Guru Matematika', foto: '', galeri: [] },
+];
+
+const DEFAULT_JADWAL = [
+  { id:'1', guru:'Ahmad Fauzi', hari:'Senin', jam:'07:00–07:40', kelas:'7A', ruang:'R.1', mapel:'Matematika' },
+  { id:'2', guru:'Ahmad Fauzi', hari:'Senin', jam:'07:40–08:20', kelas:'7B', ruang:'R.2', mapel:'Matematika' },
+  { id:'3', guru:'Siti Aminah', hari:'Senin', jam:'07:00–07:40', kelas:'8A', ruang:'R.3', mapel:'B. Indonesia' },
+  { id:'4', guru:'Budi Santoso', hari:'Selasa', jam:'07:00–07:40', kelas:'7A', ruang:'Lab IPA', mapel:'IPA' },
+  { id:'5', guru:'Dewi Rahayu', hari:'Rabu', jam:'07:00–07:40', kelas:'9A', ruang:'R.4', mapel:'B. Inggris' },
+  { id:'6', guru:'Eko Prasetyo', hari:'Kamis', jam:'07:00–08:20', kelas:'7A', ruang:'Lap', mapel:'PJOK' },
+  { id:'7', guru:'Fatimah Zahra', hari:'Jumat', jam:'07:00–07:40', kelas:'7B', ruang:'R.5', mapel:'PAI' },
+  { id:'8', guru:'Ahmad Fauzi', hari:'Rabu', jam:'08:20–09:00', kelas:'9A', ruang:'R.1', mapel:'Matematika' },
+];
+
+const DEFAULT_DOKUMEN = [
+  { id:'1', nama:'SK Mengajar 2024/2025', desc:'Surat Keputusan Pembagian Tugas Mengajar', tipe:'pdf', icon:'📄', ukuran:'245 KB' },
+  { id:'2', nama:'SK Tugas Tambahan', desc:'SK Tugas Tambahan & Ekstrakurikuler', tipe:'pdf', icon:'📄', ukuran:'189 KB' },
+  { id:'3', nama:'Kalender Pendidikan', desc:'Kalender Akademik Tahun 2024/2025', tipe:'pdf', icon:'📅', ukuran:'320 KB' },
+  { id:'4', nama:'Jadwal Piket Guru', desc:'Jadwal Piket Harian & Mingguan', tipe:'pdf', icon:'📋', ukuran:'156 KB' },
+  { id:'5', nama:'Panduan Guru Digital', desc:'Buku Panduan Penggunaan Platform Digital', tipe:'pdf', icon:'📖', ukuran:'512 KB' },
+  { id:'6', nama:'Format RPP Terbaru', desc:'Format RPP sesuai Kurikulum Merdeka', tipe:'xls', icon:'📊', ukuran:'98 KB' },
+];
+
+const DEFAULT_PENGUMUMAN = [
+  { id:'1', judul:'Rapat Koordinasi Semester Ganjil', isi:'Seluruh guru diwajibkan hadir dalam rapat koordinasi awal semester yang akan dilaksanakan pada Senin, 15 Juli 2024 pukul 08.00 WIB di Aula Sekolah. Agenda: evaluasi semester lalu dan persiapan semester baru.', tanggal:'2024-07-10', prioritas:'high', lampiran:'' },
+  { id:'2', judul:'Pengumpulan Perangkat Pembelajaran', isi:'Seluruh guru dimohon untuk mengumpulkan perangkat pembelajaran (RPP, Silabus, Program Tahunan, Program Semester) paling lambat tanggal 20 Juli 2024 ke bagian kurikulum.', tanggal:'2024-07-08', prioritas:'medium', lampiran:'' },
+  { id:'3', judul:'Pelatihan IT untuk Guru', isi:'Akan diadakan pelatihan IT untuk seluruh guru pada tanggal 25 Juli 2024. Materi: Google Workspace, Canva untuk Pendidikan, dan Media Pembelajaran Digital. Kehadiran sangat dianjurkan.', tanggal:'2024-07-05', prioritas:'low', lampiran:'' },
+];
+
+// Init data
+function initData() {
+  if (!DB.get('guru')) DB.set('guru', DEFAULT_GURU);
+  if (!DB.get('jadwal')) DB.set('jadwal', DEFAULT_JADWAL);
+  if (!DB.get('dokumen')) DB.set('dokumen', DEFAULT_DOKUMEN);
+  if (!DB.get('pengumuman')) DB.set('pengumuman', DEFAULT_PENGUMUMAN);
+  if (!DB.get('settings')) DB.set('settings', DEFAULT_SETTINGS);
+  if (!DB.get('aktivitas')) DB.set('aktivitas', []);
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function navigateTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll('.mobile-nav-btn').forEach(b => b.classList.remove('active'));
+
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll(`[data-page="${page}"]`).forEach(el => el.classList.add('active'));
+
+  // Load page data
+  const loaders = {
+    beranda: loadBeranda,
+    guru: loadGuruPage,
+    jadwal: loadJadwal,
+    pengumuman: loadPengumuman,
+    dokumen: loadDokumen,
+    dashboard: loadDashboard,
+    admin: loadAdmin,
+  };
+  if (loaders[page]) loaders[page]();
+
+  window.scrollTo(0, 0);
+}
+
+// Nav links
+document.querySelectorAll('.nav-link, .mobile-nav-btn').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    navigateTo(el.dataset.page);
+  });
+});
+
+// ============================================================
+// HELPERS
+// ============================================================
+function getInitials(nama) {
+  return nama.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+}
+
+function getBadgeClass(badge) {
+  const map = {
+    'Wali Kelas': 'badge-wali',
+    'Koordinator': 'badge-kor',
+    'Operator': 'badge-oper',
+    'Kepala Sekolah': 'badge-head',
+    'Wakasek': 'badge-gold',
+    'Bendahara': 'badge-gold',
+    'Staf TU': 'badge-gtt',
+  };
+  return map[badge] || 'badge-gt';
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '—';
+  const d = new Date(dateStr);
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function genId() {
+  return Date.now().toString(36) + Math.random().toString(36).substr(2);
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg, type = 'info', duration = 3000) {
+  const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span>${icons[type]}</span> <span>${msg}</span>`;
+  document.getElementById('toast-container').appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add('toast-exit');
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+}
+
+// ============================================================
+// AKTIVITAS
+// ============================================================
+function logAktivitas(text, tipe = 'add') {
+  const list = DB.get('aktivitas', []);
+  list.unshift({ id: genId(), text, tipe, waktu: new Date().toLocaleString('id-ID') });
+  DB.set('aktivitas', list.slice(0, 50));
+}
+
+// ============================================================
+// BERANDA
+// ============================================================
+function loadBeranda() {
+  const settings = DB.get('settings', DEFAULT_SETTINGS);
+  const guru = DB.get('guru', []);
+
+  document.getElementById('hero-school-name').textContent = settings.namaSekolah || 'SMP Khairunnas Tuban';
+  document.getElementById('hero-school-address').textContent = settings.alamat || '';
+  document.getElementById('hero-school-motto').textContent = settings.motto || '';
+
+  // Stats
+  const waliCount = guru.filter(g => g.wali && g.wali.trim()).length;
+  const korCount = guru.filter(g => g.badge === 'Koordinator').length;
+  const timCount = guru.filter(g => g.tugas1 || g.tugas2 || g.tugas3).length;
+  document.getElementById('stat-total-guru').textContent = guru.length;
+  document.getElementById('stat-wali-kelas').textContent = waliCount;
+  document.getElementById('stat-koordinator').textContent = korCount;
+  document.getElementById('stat-tim').textContent = timCount;
+
+  // Recent guru grid (first 4)
+  renderGuruGrid(guru.slice(0, 4), 'guru-grid-home');
+}
+
+// Search home
+const searchHomeEl = document.getElementById('search-home');
+const searchDropEl = document.getElementById('search-drop');
+searchHomeEl.addEventListener('input', function() {
+  const q = this.value.trim().toLowerCase();
+  if (!q) { searchDropEl.style.display = 'none'; return; }
+  const guru = DB.get('guru', []);
+  const results = guru.filter(g =>
+    g.nama.toLowerCase().includes(q) ||
+    g.mapel.toLowerCase().includes(q) ||
+    (g.wali && g.wali.toLowerCase().includes(q))
+  ).slice(0, 6);
+  if (!results.length) { searchDropEl.style.display = 'none'; return; }
+  searchDropEl.innerHTML = results.map(g => `
+    <div class="search-result-item" onclick="openGuruPopup('${g.id}')">
+      ${g.foto ? `<img src="${g.foto}" alt="${g.nama}">` : `<div class="sri-no-img">${getInitials(g.nama)}</div>`}
+      <div class="sri-info">
+        <div class="sri-name">${g.nama}</div>
+        <div class="sri-mapel">${g.mapel}${g.wali ? ' · Wali ' + g.wali : ''}</div>
+      </div>
+    </div>
+  `).join('');
+  searchDropEl.style.display = 'block';
+});
+document.addEventListener('click', e => {
+  if (!searchHomeEl.contains(e.target) && !searchDropEl.contains(e.target)) {
+    searchDropEl.style.display = 'none';
+  }
+});
+
+// ============================================================
+// GURU PAGE
+// ============================================================
+function renderGuruGrid(guruList, containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  if (!guruList.length) {
+    el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="es-icon">👨‍🏫</div><h3>Belum ada data guru</h3><p>Tambahkan guru melalui menu Admin</p></div>`;
+    return;
+  }
+  el.innerHTML = guruList.map(g => `
+    <div class="guru-card" onclick="openGuruPopup('${g.id}')">
+      <div class="guru-card-img">
+        ${g.foto ? `<img src="${g.foto}" alt="${g.nama}">` : `<div class="gc-initials">${getInitials(g.nama)}</div>`}
+      </div>
+      <div class="guru-card-body">
+        <div class="guru-card-name">${g.nama}${g.gelar ? ' <small style="font-weight:400;font-size:0.75rem;color:var(--text-muted);">' + g.gelar + '</small>' : ''}</div>
+        <div class="guru-card-mapel">📚 ${g.mapel}</div>
+        <div class="badge-wrap">
+          <span class="badge ${g.status === 'Guru Tetap' ? 'badge-gt' : 'badge-gtt'}">${g.status === 'Guru Tetap' ? 'GT' : 'GTT'}</span>
+          ${g.badge ? `<span class="badge ${getBadgeClass(g.badge)}">${g.badge}</span>` : ''}
+          ${g.wali ? `<span class="badge badge-wali">Wali ${g.wali}</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function loadGuruPage() {
+  renderGuruPageFiltered();
+  populateFilterOptions();
+  populateJadwalGuruFilter();
+}
+
+function renderGuruPageFiltered() {
+  const guru = DB.get('guru', []);
+  const q = (document.getElementById('search-guru')?.value || '').toLowerCase();
+  const mapel = document.getElementById('filter-mapel')?.value || '';
+  const status = document.getElementById('filter-status')?.value || '';
+  const badge = document.getElementById('filter-badge')?.value || '';
+
+  let filtered = guru.filter(g => {
+    const matchQ = !q || g.nama.toLowerCase().includes(q) || g.mapel.toLowerCase().includes(q);
+    const matchMapel = !mapel || g.mapel === mapel;
+    const matchStatus = !status || g.status === status;
+    const matchBadge = !badge || g.badge === badge || (badge === 'Wali Kelas' && g.wali);
+    return matchQ && matchMapel && matchStatus && matchBadge;
+  });
+
+  document.getElementById('guru-count-label').textContent = `Menampilkan ${filtered.length} guru`;
+  renderGuruGrid(filtered, 'guru-grid-main');
+}
+
+function populateFilterOptions() {
+  const guru = DB.get('guru', []);
+  const mapels = [...new Set(guru.map(g => g.mapel))].sort();
+  const sel = document.getElementById('filter-mapel');
+  if (!sel) return;
+  sel.innerHTML = '<option value="">Semua Mapel</option>' + mapels.map(m => `<option>${m}</option>`).join('');
+}
+
+['search-guru', 'filter-mapel', 'filter-status', 'filter-badge'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', renderGuruPageFiltered);
+  if (el) el.addEventListener('change', renderGuruPageFiltered);
+});
+
+// ============================================================
+// POPUP GURU
+// ============================================================
+let currentQR = null;
+
+function openGuruPopup(id) {
+  const guru = DB.get('guru', []).find(g => g.id === id);
+  if (!guru) return;
+
+  // Header
+  const headerEl = document.getElementById('popup-header-img');
+  if (guru.foto) {
+    headerEl.style.backgroundImage = `url(${guru.foto})`;
+    headerEl.style.backgroundSize = 'cover';
+    headerEl.style.backgroundPosition = 'center';
+  } else {
+    headerEl.style.backgroundImage = '';
+  }
+
+  // Avatar
+  const avatarEl = document.getElementById('popup-avatar');
+  avatarEl.innerHTML = guru.foto
+    ? `<img src="${guru.foto}" alt="${guru.nama}">`
+    : getInitials(guru.nama);
+
+  // Info
+  document.getElementById('popup-name').textContent = guru.nama;
+  document.getElementById('popup-gelar').textContent = guru.gelar || '—';
+  document.getElementById('popup-mapel').textContent = guru.mapel || '—';
+  document.getElementById('popup-status').textContent = guru.status || '—';
+  document.getElementById('popup-hp').textContent = guru.hp || '—';
+  document.getElementById('popup-email').textContent = guru.email || '—';
+  document.getElementById('popup-wali').textContent = guru.wali ? `Kelas ${guru.wali}` : 'Bukan Wali Kelas';
+
+  // Badges
+  const badgesEl = document.getElementById('popup-badges');
+  let badges = `<span class="badge ${guru.status === 'Guru Tetap' ? 'badge-gt' : 'badge-gtt'}">${guru.status}</span>`;
+  if (guru.badge) badges += `<span class="badge ${getBadgeClass(guru.badge)}">${guru.badge}</span>`;
+  if (guru.wali) badges += `<span class="badge badge-wali">Wali Kelas ${guru.wali}</span>`;
+  badgesEl.innerHTML = badges;
+
+  // Tugas
+  const tugasList = [guru.tugas1, guru.tugas2, guru.tugas3].filter(Boolean);
+  const tugasEl = document.getElementById('popup-tugas');
+  document.getElementById('popup-tugas-section').style.display = tugasList.length ? '' : 'none';
+  tugasEl.innerHTML = tugasList.map(t => `<div class="tugas-item">${t}</div>`).join('');
+
+  // Riwayat
+  const riwayatLines = (guru.riwayat || '').split('\n').filter(Boolean);
+  const riwayatEl = document.getElementById('popup-riwayat');
+  document.getElementById('popup-riwayat-section').style.display = riwayatLines.length ? '' : 'none';
+  riwayatEl.innerHTML = riwayatLines.map(r => {
+    const [tahun, ...rest] = r.split(' - ');
+    return `<div class="riwayat-item"><div class="ri-dot"></div><div class="ri-info"><div class="ri-tahun">${tahun || ''}</div><div class="ri-jabatan">${rest.join(' - ') || r}</div></div></div>`;
+  }).join('');
+
+  // Prestasi
+  const prestasiList = (guru.prestasi || '').split(',').map(s=>s.trim()).filter(Boolean);
+  const prestasiEl = document.getElementById('popup-prestasi');
+  document.getElementById('popup-prestasi-section').style.display = prestasiList.length ? '' : 'none';
+  prestasiEl.innerHTML = prestasiList.map(p => `<div class="prestasi-item"><div class="pi-icon">🏆</div><div class="pi-text">${p}</div></div>`).join('');
+
+  // QR Code
+  const qrEl = document.getElementById('qr-container');
+  qrEl.innerHTML = '';
+  try {
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(qrEl, {
+        text: `${window.location.href}?guru=${guru.id}`,
+        width: 128, height: 128,
+        colorDark: '#1A237E', colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+  } catch (e) {
+    qrEl.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem;">QR Code tidak tersedia</div>';
+  }
+
+  // Actions
+  const actionsEl = document.getElementById('popup-actions');
+  actionsEl.innerHTML = `
+    ${guru.hp ? `<button class="btn-action btn-wa" onclick="window.open('https://wa.me/${guru.hp.replace(/\D/g,'')}','_blank')">💬 WhatsApp</button>
+    <button class="btn-action btn-tel" onclick="window.open('tel:${guru.hp}')">📞 Telepon</button>` : ''}
+    ${guru.email ? `<button class="btn-action btn-email" onclick="window.open('mailto:${guru.email}')">📧 Email</button>` : ''}
+    <button class="btn-action btn-print" onclick="window.print()">🖨 Cetak</button>
+    <button class="btn-action btn-share" onclick="shareGuru('${guru.nama}')">🔗 Bagikan</button>
+  `;
+
+  document.getElementById('overlay-guru').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePopupGuru() {
+  document.getElementById('overlay-guru').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function shareGuru(nama) {
+  if (navigator.share) {
+    navigator.share({ title: `Profil ${nama}`, text: `Lihat profil guru ${nama} di Portal Guru Digital SMP Khairunnas Tuban`, url: window.location.href });
+  } else {
+    navigator.clipboard.writeText(window.location.href).then(() => showToast('Link berhasil disalin!', 'success'));
+  }
+}
+
+document.getElementById('overlay-guru').addEventListener('click', function(e) {
+  if (e.target === this) closePopupGuru();
+});
+
+// ============================================================
+// JADWAL
+// ============================================================
+function populateJadwalGuruFilter() {
+  const guru = DB.get('guru', []);
+  const sel = document.getElementById('jadwal-guru-filter');
+  if (!sel) return;
+  sel.innerHTML = '<option value="">Semua Guru</option>' +
+    guru.map(g => `<option>${g.nama}</option>`).join('');
+}
+
+function loadJadwal() {
+  renderJadwalTable();
+  populateJadwalGuruFilter();
+}
+
+function renderJadwalTable() {
+  const jadwal = DB.get('jadwal', []);
+  const guruFilter = document.getElementById('jadwal-guru-filter')?.value || '';
+  const hariFilter = document.getElementById('jadwal-hari-filter')?.value || '';
+
+  const filtered = jadwal.filter(j =>
+    (!guruFilter || j.guru === guruFilter) &&
+    (!hariFilter || j.hari === hariFilter)
+  );
+
+  const hariOrder = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  filtered.sort((a,b) => hariOrder.indexOf(a.hari) - hariOrder.indexOf(b.hari));
+
+  const tbody = document.getElementById('jadwal-tbody');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-muted);">Tidak ada jadwal ditemukan</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map((j, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${j.guru}</strong></td>
+      <td><span class="badge badge-gt">${j.hari}</span></td>
+      <td>${j.jam}</td>
+      <td><span class="badge badge-wali">${j.kelas}</span></td>
+      <td>${j.ruang}</td>
+      <td><span class="mapel-chip">${j.mapel}</span></td>
+    </tr>
+  `).join('');
+}
+
+document.getElementById('jadwal-guru-filter')?.addEventListener('change', renderJadwalTable);
+document.getElementById('jadwal-hari-filter')?.addEventListener('change', renderJadwalTable);
+
+// ============================================================
+// PENGUMUMAN
+// ============================================================
+function loadPengumuman() {
+  const list = DB.get('pengumuman', []);
+  const el = document.getElementById('pengumuman-list');
+  if (!list.length) {
+    el.innerHTML = `<div class="empty-state"><div class="es-icon">📢</div><h3>Belum ada pengumuman</h3><p>Admin dapat membuat pengumuman baru</p></div>`;
+    return;
+  }
+  const prioLabel = { high: 'Penting', medium: 'Sedang', low: 'Info' };
+  const prioClass = { high: 'prio-high', medium: 'prio-medium', low: 'prio-low' };
+  el.innerHTML = list.map(p => `
+    <div class="pengumuman-card">
+      <div class="peng-header">
+        <div class="peng-title">📌 ${p.judul}</div>
+        <span class="peng-priority ${prioClass[p.prioritas] || 'prio-low'}">${prioLabel[p.prioritas] || 'Info'}</span>
+      </div>
+      <div class="peng-body">${p.isi}</div>
+      <div class="peng-meta">
+        <span>📅 ${formatDate(p.tanggal)}</span>
+        ${p.lampiran ? `<span>📎 ${p.lampiran}</span>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function openPengumumanForm() {
+  document.getElementById('overlay-peng').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePengumumanForm() {
+  document.getElementById('overlay-peng').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function saveQfPengumuman() {
+  const judul = document.getElementById('qf-judul').value.trim();
+  const isi = document.getElementById('qf-isi').value.trim();
+  if (!judul || !isi) { showToast('Judul dan isi wajib diisi!', 'error'); return; }
+  const list = DB.get('pengumuman', []);
+  list.unshift({ id: genId(), judul, isi, tanggal: new Date().toISOString().split('T')[0], prioritas: document.getElementById('qf-prioritas').value, lampiran: '' });
+  DB.set('pengumuman', list);
+  closePengumumanForm();
+  loadPengumuman();
+  showToast('Pengumuman berhasil diposting!', 'success');
+  logAktivitas(`Posting pengumuman: ${judul}`, 'add');
+}
+document.getElementById('overlay-peng').addEventListener('click', function(e) {
+  if (e.target === this) closePengumumanForm();
+});
+
+// ============================================================
+// DOKUMEN
+// ============================================================
+function loadDokumen() {
+  const dok = DB.get('dokumen', []);
+  const el = document.getElementById('dokumen-grid');
+  el.innerHTML = dok.map(d => `
+    <div class="dokumen-card">
+      <div class="dok-icon ${d.tipe}">${d.icon}</div>
+      <div class="dok-info">
+        <div class="dok-name">${d.nama}</div>
+        <div class="dok-desc">${d.desc}</div>
+        <div class="dok-size">📦 ${d.ukuran}</div>
+        <button class="btn-download" onclick="showToast('File ${d.nama} sedang diunduh...','info')">⬇ Download</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+let chartInstances = {};
+
+function loadDashboard() {
+  const guru = DB.get('guru', []);
+  const gt = guru.filter(g => g.status === 'Guru Tetap').length;
+  const gtt = guru.filter(g => g.status === 'Guru Tidak Tetap').length;
+  const wali = guru.filter(g => g.wali && g.wali.trim()).length;
+  const tim = guru.filter(g => g.tugas1 || g.tugas2 || g.tugas3).length;
+  const oper = guru.filter(g => g.badge === 'Operator').length;
+  const kor = guru.filter(g => g.badge === 'Koordinator').length;
+
+  const stats = [
+    { icon:'👨‍🏫', num: guru.length, label:'Total Guru' },
+    { icon:'✅', num: gt, label:'Guru Tetap' },
+    { icon:'📋', num: gtt, label:'Guru Tidak Tetap' },
+    { icon:'🏠', num: wali, label:'Wali Kelas' },
+    { icon:'👥', num: tim, label:'Anggota Tim' },
+    { icon:'💻', num: oper, label:'Operator' },
+    { icon:'🎯', num: kor, label:'Koordinator' },
+  ];
+
+  document.getElementById('dash-stats').innerHTML = stats.map(s => `
+    <div class="dash-stat">
+      <div class="ds-icon">${s.icon}</div>
+      <div class="ds-num">${s.num}</div>
+      <div class="ds-label">${s.label}</div>
+    </div>
+  `).join('');
+
+  renderCharts(guru);
+}
+
+function renderCharts(guru) {
+  // Destroy existing
+  Object.values(chartInstances).forEach(c => { try { c.destroy(); } catch {} });
+  chartInstances = {};
+
+  const colors = ['#1A237E','#00BCD4','#FFC107','#4CAF50','#F44336','#9C27B0','#FF9800','#2196F3'];
+
+  // Chart 1: Status
+  const statusData = {
+    'Guru Tetap': guru.filter(g => g.status === 'Guru Tetap').length,
+    'Guru Tidak Tetap': guru.filter(g => g.status === 'Guru Tidak Tetap').length,
+  };
+  chartInstances.status = new Chart(document.getElementById('chart-status'), {
+    type: 'doughnut',
+    data: { labels: Object.keys(statusData), datasets: [{ data: Object.values(statusData), backgroundColor: ['#1A237E','#00BCD4'] }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+  });
+
+  // Chart 2: Mapel
+  const mapelCount = {};
+  guru.forEach(g => { mapelCount[g.mapel] = (mapelCount[g.mapel] || 0) + 1; });
+  chartInstances.mapel = new Chart(document.getElementById('chart-mapel'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(mapelCount),
+      datasets: [{ data: Object.values(mapelCount), backgroundColor: colors, borderRadius: 6 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+  });
+
+  // Chart 3: Tugas
+  const tugasCount = {
+    'Wali Kelas': guru.filter(g => g.wali).length,
+    'Koordinator': guru.filter(g => g.badge === 'Koordinator').length,
+    'Operator': guru.filter(g => g.badge === 'Operator').length,
+    'Tugas Tambahan': guru.filter(g => g.tugas1 || g.tugas2).length,
+  };
+  chartInstances.tugas = new Chart(document.getElementById('chart-tugas'), {
+    type: 'polarArea',
+    data: { labels: Object.keys(tugasCount), datasets: [{ data: Object.values(tugasCount), backgroundColor: colors.map(c => c + 'BB') }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+  });
+
+  // Chart 4: Wali Kelas
+  const waliGuru = guru.filter(g => g.wali).map(g => g.wali);
+  const waliCount = {};
+  waliGuru.forEach(k => { waliCount[k] = (waliCount[k] || 0) + 1; });
+  chartInstances.wali = new Chart(document.getElementById('chart-wali'), {
+    type: 'pie',
+    data: { labels: Object.keys(waliCount).length ? Object.keys(waliCount) : ['Tidak ada'], datasets: [{ data: Object.values(waliCount).length ? Object.values(waliCount) : [1], backgroundColor: colors }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+  });
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function loadAdmin() {
+  renderAdminGuruTable();
+  loadSettings();
+  renderAdminPengumuman();
+  renderAktivitas();
+}
+
+function openPanel(panelId) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-sidebar-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(panelId)?.classList.add('active');
+  document.querySelector(`[data-panel="${panelId}"]`)?.classList.add('active');
+}
+
+document.querySelectorAll('.admin-sidebar-btn').forEach(btn => {
+  btn.addEventListener('click', () => openPanel(btn.dataset.panel));
+});
+
+function renderAdminGuruTable() {
+  const guru = DB.get('guru', []);
+  const q = (document.getElementById('admin-search-guru')?.value || '').toLowerCase();
+  const filtered = guru.filter(g => !q || g.nama.toLowerCase().includes(q) || g.mapel.toLowerCase().includes(q));
+  const tbody = document.getElementById('admin-guru-tbody');
+  tbody.innerHTML = filtered.map((g, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td>
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.8rem;overflow:hidden;">
+          ${g.foto ? `<img src="${g.foto}" style="width:100%;height:100%;object-fit:cover;">` : getInitials(g.nama)}
+        </div>
+      </td>
+      <td><strong>${g.nama}</strong>${g.gelar ? `<br><small style="color:var(--text-muted);">${g.gelar}</small>` : ''}</td>
+      <td>${g.mapel}</td>
+      <td><span class="badge ${g.status === 'Guru Tetap' ? 'badge-gt' : 'badge-gtt'}">${g.status === 'Guru Tetap' ? 'GT' : 'GTT'}</span></td>
+      <td>${g.badge ? `<span class="badge ${getBadgeClass(g.badge)}">${g.badge}</span>` : '—'}</td>
+      <td>${g.hp || '—'}</td>
+      <td>
+        <div class="table-actions">
+          <button class="btn-edit" onclick="editGuru('${g.id}')">✏ Edit</button>
+          <button class="btn-del" onclick="deleteGuru('${g.id}')">🗑</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+document.getElementById('admin-search-guru')?.addEventListener('input', renderAdminGuruTable);
+
+// Guru Form
+let fotoBase64 = '';
+
+function handleFotoUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast('Ukuran foto maksimal 2MB!', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    fotoBase64 = e.target.result;
+    const prev = document.getElementById('foto-preview');
+    prev.innerHTML = `<img src="${fotoBase64}" style="width:100%;height:100%;object-fit:cover;">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function resetGuruForm() {
+  ['f-nama','f-gelar','f-mapel','f-hp','f-email','f-wali','f-tugas1','f-tugas2','f-tugas3','f-prestasi','f-riwayat'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('f-status').value = 'Guru Tetap';
+  document.getElementById('f-badge').value = '';
+  document.getElementById('form-guru-id').value = '';
+  document.getElementById('form-guru-title').textContent = '➕ Tambah Guru';
+  fotoBase64 = '';
+  document.getElementById('foto-preview').innerHTML = '👤';
+}
+
+function editGuru(id) {
+  const guru = DB.get('guru', []).find(g => g.id === id);
+  if (!guru) return;
+  document.getElementById('form-guru-id').value = id;
+  document.getElementById('f-nama').value = guru.nama || '';
+  document.getElementById('f-gelar').value = guru.gelar || '';
+  document.getElementById('f-mapel').value = guru.mapel || '';
+  document.getElementById('f-status').value = guru.status || 'Guru Tetap';
+  document.getElementById('f-hp').value = guru.hp || '';
+  document.getElementById('f-email').value = guru.email || '';
+  document.getElementById('f-wali').value = guru.wali || '';
+  document.getElementById('f-badge').value = guru.badge || '';
+  document.getElementById('f-tugas1').value = guru.tugas1 || '';
+  document.getElementById('f-tugas2').value = guru.tugas2 || '';
+  document.getElementById('f-tugas3').value = guru.tugas3 || '';
+  document.getElementById('f-prestasi').value = guru.prestasi || '';
+  document.getElementById('f-riwayat').value = guru.riwayat || '';
+  document.getElementById('form-guru-title').textContent = `✏️ Edit Guru: ${guru.nama}`;
+  fotoBase64 = guru.foto || '';
+  const prev = document.getElementById('foto-preview');
+  prev.innerHTML = fotoBase64 ? `<img src="${fotoBase64}" style="width:100%;height:100%;object-fit:cover;">` : '👤';
+  openPanel('panel-tambah-guru');
+}
+
+function saveGuru() {
+  const nama = document.getElementById('f-nama').value.trim();
+  const mapel = document.getElementById('f-mapel').value.trim();
+  if (!nama || !mapel) { showToast('Nama dan mapel wajib diisi!', 'error'); return; }
+
+  const id = document.getElementById('form-guru-id').value;
+  const guru = DB.get('guru', []);
+  const data = {
+    id: id || genId(), nama,
+    gelar: document.getElementById('f-gelar').value.trim(),
+    mapel, status: document.getElementById('f-status').value,
+    hp: document.getElementById('f-hp').value.trim(),
+    email: document.getElementById('f-email').value.trim(),
+    wali: document.getElementById('f-wali').value.trim(),
+    badge: document.getElementById('f-badge').value,
+    tugas1: document.getElementById('f-tugas1').value.trim(),
+    tugas2: document.getElementById('f-tugas2').value.trim(),
+    tugas3: document.getElementById('f-tugas3').value.trim(),
+    prestasi: document.getElementById('f-prestasi').value.trim(),
+    riwayat: document.getElementById('f-riwayat').value.trim(),
+    foto: fotoBase64, galeri: []
+  };
+
+  if (id) {
+    const idx = guru.findIndex(g => g.id === id);
+    guru[idx] = data;
+    logAktivitas(`Edit data guru: ${nama}`, 'edit');
+    showToast(`Data ${nama} berhasil diperbarui!`, 'success');
+  } else {
+    guru.push(data);
+    logAktivitas(`Tambah guru baru: ${nama}`, 'add');
+    showToast(`${nama} berhasil ditambahkan!`, 'success');
+  }
+  DB.set('guru', guru);
+  resetGuruForm();
+  renderAdminGuruTable();
+  openPanel('panel-guru-list');
+}
+
+function deleteGuru(id) {
+  const guru = DB.get('guru', []);
+  const g = guru.find(g => g.id === id);
+  if (!g) return;
+  if (!confirm(`Hapus data guru ${g.nama}?`)) return;
+  DB.set('guru', guru.filter(g => g.id !== id));
+  logAktivitas(`Hapus guru: ${g.nama}`, 'del');
+  showToast(`${g.nama} berhasil dihapus`, 'warning');
+  renderAdminGuruTable();
+}
+
+// Pengumuman Admin
+function renderAdminPengumuman() {
+  const list = DB.get('pengumuman', []);
+  const prioLabel = { high: 'Penting', medium: 'Sedang', low: 'Info' };
+  const prioClass = { high: 'prio-high', medium: 'prio-medium', low: 'prio-low' };
+  const el = document.getElementById('admin-peng-list');
+  if (!el) return;
+  el.innerHTML = list.map(p => `
+    <div class="pengumuman-card">
+      <div class="peng-header">
+        <div class="peng-title">${p.judul}</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="peng-priority ${prioClass[p.prioritas]}">${prioLabel[p.prioritas]}</span>
+          <button class="btn-del" onclick="deletePengumuman('${p.id}')">🗑</button>
+        </div>
+      </div>
+      <div class="peng-body">${p.isi}</div>
+      <div class="peng-meta"><span>📅 ${formatDate(p.tanggal)}</span></div>
+    </div>
+  `).join('') || `<div class="empty-state"><div class="es-icon">📢</div><h3>Belum ada pengumuman</h3></div>`;
+}
+
+function savePengumuman() {
+  const judul = document.getElementById('pa-judul').value.trim();
+  const isi = document.getElementById('pa-isi').value.trim();
+  if (!judul || !isi) { showToast('Judul dan isi wajib diisi!', 'error'); return; }
+  const list = DB.get('pengumuman', []);
+  list.unshift({ id: genId(), judul, isi, tanggal: new Date().toISOString().split('T')[0], prioritas: document.getElementById('pa-prioritas').value, lampiran: document.getElementById('pa-lampiran').value });
+  DB.set('pengumuman', list);
+  document.getElementById('pa-judul').value = '';
+  document.getElementById('pa-isi').value = '';
+  document.getElementById('pa-lampiran').value = '';
+  renderAdminPengumuman();
+  showToast('Pengumuman berhasil diposting!', 'success');
+  logAktivitas(`Posting pengumuman: ${judul}`, 'add');
+}
+
+function deletePengumuman(id) {
+  const list = DB.get('pengumuman', []);
+  const p = list.find(x => x.id === id);
+  if (!p || !confirm(`Hapus pengumuman "${p.judul}"?`)) return;
+  DB.set('pengumuman', list.filter(x => x.id !== id));
+  renderAdminPengumuman();
+  showToast('Pengumuman dihapus', 'warning');
+}
+
+// Settings
+function loadSettings() {
+  const s = DB.get('settings', DEFAULT_SETTINGS);
+  document.getElementById('s-nama').value = s.namaSekolah || '';
+  document.getElementById('s-motto').value = s.motto || '';
+  document.getElementById('s-alamat').value = s.alamat || '';
+  document.getElementById('s-email').value = s.email || '';
+  document.getElementById('s-web').value = s.website || '';
+  document.getElementById('s-telp').value = s.telp || '';
+  document.getElementById('s-tahun').value = s.tahunAjaran || '';
+}
+
+function saveSettings() {
+  const s = {
+    namaSekolah: document.getElementById('s-nama').value.trim(),
+    motto: document.getElementById('s-motto').value.trim(),
+    alamat: document.getElementById('s-alamat').value.trim(),
+    email: document.getElementById('s-email').value.trim(),
+    website: document.getElementById('s-web').value.trim(),
+    telp: document.getElementById('s-telp').value.trim(),
+    tahunAjaran: document.getElementById('s-tahun').value.trim(),
+  };
+  DB.set('settings', s);
+  showToast('Pengaturan berhasil disimpan!', 'success');
+  logAktivitas('Update pengaturan sekolah', 'edit');
+}
+
+// Aktivitas
+function renderAktivitas() {
+  const list = DB.get('aktivitas', []);
+  const el = document.getElementById('aktivitas-list');
+  if (!el) return;
+  if (!list.length) {
+    el.innerHTML = `<div class="empty-state"><div class="es-icon">🕐</div><h3>Belum ada aktivitas</h3></div>`;
+    return;
+  }
+  const icons = { add: { bg: 'akt-add', i: '➕' }, edit: { bg: 'akt-edit', i: '✏️' }, del: { bg: 'akt-del', i: '🗑️' } };
+  el.innerHTML = list.map(a => {
+    const ic = icons[a.tipe] || icons.add;
+    return `<div class="aktivitas-item">
+      <div class="akt-icon ${ic.bg}">${ic.i}</div>
+      <div class="akt-info">
+        <div class="akt-text">${a.text}</div>
+        <div class="akt-time">🕐 ${a.waktu}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function clearAktivitas() {
+  if (!confirm('Hapus semua riwayat aktivitas?')) return;
+  DB.set('aktivitas', []);
+  renderAktivitas();
+  showToast('Riwayat aktivitas dihapus', 'info');
+}
+
+// Import/Export
+function downloadTemplate() {
+  const headers = 'Nama,Gelar,Mapel,Status,HP,Email,WaliKelas,Badge,Tugas1,Tugas2,Tugas3,Prestasi';
+  const example = 'Ahmad Fauzi,S.Pd.,Matematika,Guru Tetap,08123456789,fauzi@email.com,7A,Wali Kelas,Pembina Olimpiade,,,"Guru Berprestasi 2023"';
+  const csv = headers + '\n' + example;
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = 'template_guru_khairunnas.csv';
+  a.click(); URL.revokeObjectURL(url);
+  showToast('Template berhasil diunduh!', 'success');
+}
+
+function importCSV(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const lines = e.target.result.split('\n').filter(Boolean);
+    if (lines.length < 2) { showToast('File kosong atau tidak valid!', 'error'); return; }
+    const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+    const guru = DB.get('guru', []);
+    let added = 0;
+    for (let i = 1; i < lines.length; i++) {
+      const vals = lines[i].split(',');
+      const row = {};
+      headers.forEach((h, j) => { row[h] = (vals[j] || '').trim().replace(/"/g, ''); });
+      if (!row.nama) continue;
+      guru.push({
+        id: genId(), nama: row.nama, gelar: row.gelar || '',
+        mapel: row.mapel || '', status: row.status || 'Guru Tetap',
+        hp: row.hp || '', email: row.email || '',
+        wali: row.walikelas || '', badge: row.badge || '',
+        tugas1: row.tugas1 || '', tugas2: row.tugas2 || '', tugas3: row.tugas3 || '',
+        prestasi: row.prestasi || '', riwayat: '', foto: '', galeri: []
+      });
+      added++;
+    }
+    DB.set('guru', guru);
+    showToast(`${added} guru berhasil diimport!`, 'success');
+    logAktivitas(`Import ${added} data guru dari CSV`, 'add');
+    renderAdminGuruTable();
+    input.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function exportExcelSimple() {
+  const guru = DB.get('guru', []);
+  const headers = ['Nama','Gelar','Mapel','Status','HP','Email','WaliKelas','Badge','Tugas1','Tugas2','Tugas3','Prestasi'];
+  const rows = guru.map(g => [g.nama,g.gelar,g.mapel,g.status,g.hp,g.email,g.wali,g.badge,g.tugas1,g.tugas2,g.tugas3,g.prestasi].map(v => `"${v||''}"`).join(','));
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = `data_guru_khairunnas_${new Date().toISOString().split('T')[0]}.csv`;
+  a.click(); URL.revokeObjectURL(url);
+  showToast('Data berhasil diexport!', 'success');
+}
+
+function exportJSON() {
+  const guru = DB.get('guru', []);
+  const blob = new Blob([JSON.stringify(guru, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = `guru_khairunnas_${Date.now()}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  showToast('Export JSON berhasil!', 'success');
+}
+
+function backupData() {
+  const data = {
+    guru: DB.get('guru', []),
+    jadwal: DB.get('jadwal', []),
+    pengumuman: DB.get('pengumuman', []),
+    dokumen: DB.get('dokumen', []),
+    settings: DB.get('settings', {}),
+    aktivitas: DB.get('aktivitas', []),
+    backupDate: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = `backup_portal_guru_${Date.now()}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  showToast('Backup berhasil diunduh!', 'success');
+  logAktivitas('Backup data berhasil', 'edit');
+}
+
+function restoreData(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (!confirm('Restore akan menggantikan semua data saat ini. Lanjutkan?')) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.guru) DB.set('guru', data.guru);
+      if (data.jadwal) DB.set('jadwal', data.jadwal);
+      if (data.pengumuman) DB.set('pengumuman', data.pengumuman);
+      if (data.dokumen) DB.set('dokumen', data.dokumen);
+      if (data.settings) DB.set('settings', data.settings);
+      if (data.aktivitas) DB.set('aktivitas', data.aktivitas);
+      showToast('Data berhasil dipulihkan!', 'success');
+      logAktivitas('Restore data dari backup', 'edit');
+      loadAdmin();
+    } catch { showToast('File backup tidak valid!', 'error'); }
+    input.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function resetAllData() {
+  if (!confirm('PERINGATAN: Ini akan menghapus SEMUA data! Ketik "RESET" untuk konfirmasi.')) return;
+  const conf = prompt('Ketik RESET untuk menghapus semua data:');
+  if (conf !== 'RESET') { showToast('Reset dibatalkan', 'info'); return; }
+  ['guru','jadwal','pengumuman','dokumen','settings','aktivitas'].forEach(k => localStorage.removeItem('pgd_' + k));
+  initData();
+  loadAdmin();
+  showToast('Data berhasil direset ke pengaturan awal!', 'warning');
+}
+
+// ============================================================
+// DARK MODE
+// ============================================================
+function setTheme(mode) {
+  document.documentElement.setAttribute('data-theme', mode);
+  localStorage.setItem('pgd_theme', mode);
+  document.getElementById('btn-theme').textContent = mode === 'dark' ? '☀️' : '🌙';
+}
+
+document.getElementById('btn-theme').addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// ============================================================
+// PWA
+// ============================================================
+const manifest = {
+  name: 'Portal Guru SMP Khairunnas',
+  short_name: 'Guru Khairunnas',
+  description: 'Portal Guru Digital SMP Khairunnas Tuban',
+  start_url: './',
+  display: 'standalone',
+  background_color: '#1A237E',
+  theme_color: '#1A237E',
+  icons: [{ src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🏫</text></svg>', sizes: '192x192', type: 'image/svg+xml' }]
+};
+const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+document.getElementById('manifest-link').href = URL.createObjectURL(blob);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    const sw = `
+      const CACHE = 'pgd-v1';
+      self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html']))));
+      self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./'))) ));
+    `;
+    const swBlob = new Blob([sw], { type: 'application/javascript' });
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('load', () => {
+  // Load saved theme
+  const savedTheme = localStorage.getItem('pgd_theme') || 'light';
+  setTheme(savedTheme);
+
+  // Init data
+  initData();
+
+  // Hide loading after delay
+  setTimeout(() => {
+    const ls = document.getElementById('loading-screen');
+    ls.style.transition = 'opacity 0.5s';
+    ls.style.opacity = '0';
+    setTimeout(() => { ls.style.display = 'none'; }, 500);
+    loadBeranda();
+  }, 1800);
+});
+</script>
+</body>
+</html>
